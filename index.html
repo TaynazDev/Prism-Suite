@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prism Suite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0c0c0e;
+  --surface: #131316;
+  --surface2: #1a1a1f;
+  --surface3: #202026;
+  --border: rgba(255,255,255,0.06);
+  --border2: rgba(255,255,255,0.11);
+  --text: #eeecf4;
+  --muted: rgba(238,236,244,0.5);
+  --faint: rgba(238,236,244,0.25);
+  --grad: linear-gradient(135deg,#E8829A 0%,#b39dc0 50%,#7AAECC 100%);
+  --pink: #E8829A;
+  --blue: #7AAECC;
+  --purple: #b39dc0;
+  --drop: #6AADDC;
+  --drop-bg: rgba(106,173,220,0.1);
+  --grind: #6DC98A;
+  --grind-bg: rgba(109,201,138,0.1);
+  --roast: #E8825A;
+  --roast-bg: rgba(232,130,90,0.1);
+  --mood: #C07BC4;
+  --mood-bg: rgba(192,123,196,0.1);
+  --vibes: #E8829A;
+  --vibes-bg: rgba(232,130,154,0.1);
+  --designer: #7AAECC;
+  --designer-bg: rgba(122,174,204,0.1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* NAV */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(12,12,14,0.88);
+  backdrop-filter: blur(20px);
+  border-bottom: 0.5px solid var(--border);
+  padding: 0 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 56px;
+}
+.nav-brand {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px; font-weight: 800;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  background: var(--grad);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.nav-links { display: flex; gap: 2px; }
+.nav-link {
+  padding: 6px 14px; border-radius: 8px;
+  font-size: 13px; color: var(--muted);
+  text-decoration: none; border: none; background: transparent;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.nav-link:hover { color: var(--text); background: var(--surface2); }
+.nav-pill {
+  font-size: 12px; font-family: 'Syne', sans-serif; font-weight: 600;
+  padding: 5px 16px; border-radius: 100px;
+  border: 0.5px solid var(--border2);
+  background: var(--surface2); color: var(--muted);
+  letter-spacing: .04em;
+}
+
+/* HERO */
+.hero {
+  position: relative; overflow: hidden;
+  height: calc(100vh - 56px);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 0 40px;
+  max-width: 100%;
+}
+.hero-inner {
+  max-width: 1100px; margin: 0 auto; width: 100%;
+  position: relative; z-index: 1;
+}
+.hero-peek {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  display: flex; align-items: flex-end; justify-content: center;
+  padding-bottom: 0;
+  pointer-events: none;
+}
+.hero-peek-text {
+  font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--faint); display: flex; align-items: center; gap: 10px;
+  padding: 16px 0 20px;
+  animation: peekBob 2.5s ease-in-out infinite;
+}
+.hero-peek-text::before, .hero-peek-text::after {
+  content: ''; width: 28px; height: 0.5px; background: var(--border2);
+}
+@keyframes peekBob {
+  0%, 100% { transform: translateY(0); opacity: .5; }
+  50% { transform: translateY(4px); opacity: 1; }
+}
+.glow {
+  position: absolute; border-radius: 50%;
+  pointer-events: none; filter: blur(100px); opacity: .12;
+}
+.badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 14px; border-radius: 100px;
+  border: 0.5px solid var(--border2);
+  background: var(--surface2);
+  font-size: 12px; color: var(--muted);
+  margin-bottom: 28px;
+  letter-spacing: .02em;
+}
+.bdot { width: 6px; height: 6px; border-radius: 50%; }
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 68px; font-weight: 800;
+  line-height: 1.0; letter-spacing: -.03em;
+  margin-bottom: 22px;
+}
+.grad-text {
+  background: var(--grad);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-sub {
+  font-size: 17px; color: var(--muted);
+  max-width: 500px; line-height: 1.65;
+  margin-bottom: 48px;
+}
+.hero-apps {
+  display: flex; gap: 10px; flex-wrap: wrap;
+}
+.hero-app-pill {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 16px; border-radius: 100px;
+  background: var(--surface); border: 0.5px solid var(--border2);
+  font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700;
+  letter-spacing: .04em; text-decoration: none;
+  transition: border-color .15s, transform .15s;
+}
+.hero-app-pill:hover { border-color: var(--border2); transform: translateY(-1px); }
+.hero-app-pill .dot { width: 8px; height: 8px; border-radius: 50%; }
+
+/* SCROLL TICKER */
+.ticker-wrap {
+  border-top: 0.5px solid var(--border);
+  border-bottom: 0.5px solid var(--border);
+  padding: 14px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ticker {
+  display: inline-flex; gap: 0;
+  animation: ticker 28s linear infinite;
+}
+.ticker-item {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 0 28px;
+  font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700;
+  letter-spacing: .1em; color: var(--faint);
+  text-transform: uppercase;
+}
+.ticker-sep { color: var(--border2); }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* CONTENT */
+.content { max-width: 1100px; margin: 0 auto; padding: 0 40px 100px; }
+.sec { padding-top: 72px; }
+.sl {
+  font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--faint); margin-bottom: 20px;
+  display: flex; align-items: center; gap: 10px;
+}
+.sl::after { content: ''; flex: 1; height: .5px; background: var(--border); }
+h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 32px; font-weight: 800;
+  letter-spacing: -.02em; margin-bottom: 8px;
+}
+.sec-sub { font-size: 15px; color: var(--muted); max-width: 480px; margin-bottom: 32px; }
+
+/* APP CARDS */
+.app-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.app-card {
+  position: relative; overflow: hidden;
+  background: var(--surface);
+  border: 0.5px solid var(--border); border-radius: 20px;
+  padding: 32px;
+  text-decoration: none; color: inherit;
+  transition: border-color .2s, transform .2s;
+  display: flex; flex-direction: column;
+}
+.app-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+.app-card-top { position: absolute; top: 0; left: 0; right: 0; height: 2px; }
+.app-icon {
+  width: 48px; height: 48px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 20px; flex-shrink: 0;
+}
+.app-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px; font-weight: 800;
+  letter-spacing: -.01em; margin-bottom: 4px;
+}
+.app-tag {
+  font-size: 12px; color: var(--faint);
+  letter-spacing: .04em; margin-bottom: 14px;
+}
+.app-desc {
+  font-size: 14px; color: var(--muted);
+  line-height: 1.6; flex: 1; margin-bottom: 24px;
+}
+.app-footer { display: flex; align-items: center; justify-content: space-between; }
+.app-link {
+  font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700;
+  padding: 6px 16px; border-radius: 8px;
+  border: 0.5px solid var(--border2); background: transparent;
+  color: var(--muted); text-decoration: none;
+  transition: all .15s; letter-spacing: .04em;
+}
+.app-link:hover { background: var(--surface2); color: var(--text); }
+.app-status {
+  font-size: 11px; color: var(--faint);
+  padding: 4px 12px; border-radius: 100px;
+  border: 0.5px solid var(--border2);
+  letter-spacing: .06em; text-transform: uppercase;
+}
+
+/* FEATURE GRID */
+.feature-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.feature-card {
+  background: var(--surface);
+  border: 0.5px solid var(--border); border-radius: 16px;
+  padding: 24px;
+}
+.feature-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: var(--surface2); border: 0.5px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 16px;
+}
+.feature-card h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px; font-weight: 700;
+  margin-bottom: 6px; letter-spacing: -.01em;
+}
+.feature-card p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+/* ECOSYSTEM VISUAL */
+.eco-wrap {
+  background: var(--surface);
+  border: 0.5px solid var(--border); border-radius: 20px;
+  padding: 40px; position: relative; overflow: hidden;
+}
+.eco-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; align-items: center; }
+.eco-center {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.eco-hub {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: var(--surface2);
+  border: 0.5px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.eco-hub-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: .08em; color: var(--muted);
+  text-transform: uppercase;
+}
+.eco-apps { display: flex; flex-direction: column; gap: 10px; }
+.eco-app {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--surface2);
+  border: 0.5px solid var(--border); border-radius: 12px;
+  padding: 12px 16px;
+}
+.eco-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.eco-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px; font-weight: 700; letter-spacing: .02em;
+}
+.eco-role { font-size: 12px; color: var(--faint); }
+.eco-lines {
+  display: flex; flex-direction: column;
+  gap: 10px; justify-content: center;
+}
+.eco-line {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 12px; color: var(--muted); line-height: 1.4;
+}
+.eco-line-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+/* ROADMAP */
+.roadmap { display: flex; flex-direction: column; }
+.rm-item { display: flex; gap: 20px; padding-bottom: 32px; }
+.rm-item:last-child { padding-bottom: 0; }
+.rm-left { display: flex; flex-direction: column; align-items: center; width: 32px; flex-shrink: 0; }
+.rm-num {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--surface2); border: 0.5px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700;
+  color: var(--muted); flex-shrink: 0;
+}
+.rm-num.active {
+  background: var(--grad); border-color: transparent; color: #fff;
+}
+.rm-line { width: .5px; flex: 1; background: var(--border); margin-top: 6px; }
+.rm-body { flex: 1; padding-top: 4px; }
+.rm-phase {
+  font-size: 11px; color: var(--faint);
+  letter-spacing: .08em; text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.rm-body h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 16px; font-weight: 700;
+  margin-bottom: 6px; letter-spacing: -.01em;
+}
+.rm-body p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+.rm-apps { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+.rm-app-tag {
+  font-size: 11px; font-family: 'Syne', sans-serif; font-weight: 700;
+  padding: 3px 10px; border-radius: 6px;
+  letter-spacing: .04em;
+}
+
+/* DOCS NAV */
+.docs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.doc-card {
+  display: flex; align-items: center; gap: 16px;
+  background: var(--surface);
+  border: 0.5px solid var(--border); border-radius: 14px;
+  padding: 18px 20px; text-decoration: none; color: inherit;
+  transition: border-color .15s, transform .15s;
+}
+.doc-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+.doc-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.doc-body { flex: 1; }
+.doc-body h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px; font-weight: 700; margin-bottom: 2px;
+}
+.doc-body p { font-size: 12px; color: var(--muted); }
+.doc-arrow { color: var(--faint); font-size: 16px; }
+
+/* FOOTER */
+footer {
+  border-top: 0.5px solid var(--border);
+  padding: 32px 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  max-width: 1100px; margin: 0 auto;
+}
+.footer-brand {
+  font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700;
+  letter-spacing: .06em;
+  background: var(--grad);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.footer-note { font-size: 12px; color: var(--faint); }
+  @media(max-width:900px){
+  .app-grid{grid-template-columns:1fr 1fr;}
+}@media(max-width:700px){
+  .nav{padding:0 20px;}
+  .hero{padding:0 20px;}
+  .content{padding-left:20px;padding-right:20px;}
+  .app-grid,.feature-grid,.docs-grid{grid-template-columns:1fr;}
+  .eco-grid{grid-template-columns:1fr;}
+  footer{flex-direction:column;gap:12px;text-align:center;padding:24px 20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="index.html" class="nav-brand" style="text-decoration:none;">PRISM SUITE</a>
+  <div class="nav-links">
+    <a href="https://prismtest.base44.app" class="nav-link" target="_blank" rel="noopener noreferrer">Prism Social</a>
+    <a href="https://taynazdev.github.io/VibesAI/" class="nav-link" target="_blank" rel="noopener noreferrer">VibesAI</a>
+    <a href="https://taynazdev.github.io/PrismGeo/" class="nav-link" target="_blank" rel="noopener noreferrer">Prism Geo</a>
+  </div>
+  <div class="nav-pill">Planning</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="glow" style="width:800px;height:800px;top:-300px;right:-200px;background:radial-gradient(circle,#E8829A,#7AAECC);"></div>
+  <div class="glow" style="width:500px;height:500px;bottom:-100px;left:-150px;background:radial-gradient(circle,#b39dc0,transparent);opacity:.1;"></div>
+  <div class="hero-inner">
+    <div class="badge" style="margin-bottom:32px;">
+      <span class="bdot" style="background:var(--grad)"></span>
+      Six apps · One ecosystem · All AI-powered
+    </div>
+    <h1 style="font-family:'Syne',sans-serif;font-size:clamp(52px,8vw,110px);font-weight:800;line-height:0.95;letter-spacing:-.03em;margin-bottom:28px;">
+      <span class="grad-text">Prism</span><br>Suite.
+    </h1>
+    <p class="hero-sub" style="max-width:440px;font-size:16px;margin-bottom:40px;">
+      Drop. Grind. Roast. Mood. VibesAI. Designer.<br>Built for Gen Z. Built to connect.
+    </p>
+    <div class="hero-apps">
+      <a href="#app-drop" class="hero-app-pill" style="color:var(--drop)">
+        <span class="dot" style="background:var(--drop)"></span>Drop
+      </a>
+      <a href="#app-grind" class="hero-app-pill" style="color:var(--grind)">
+        <span class="dot" style="background:var(--grind)"></span>Grind
+      </a>
+      <a href="#app-roast" class="hero-app-pill" style="color:var(--roast)">
+        <span class="dot" style="background:var(--roast)"></span>Roast
+      </a>
+      <a href="#app-mood" class="hero-app-pill" style="color:var(--mood)">
+        <span class="dot" style="background:var(--mood)"></span>Mood
+      </a>
+      <a href="#app-vibes" class="hero-app-pill" style="color:var(--vibes)">
+        <span class="dot" style="background:var(--vibes)"></span>VibesAI
+      </a>
+      <a href="#app-designer" class="hero-app-pill" style="color:var(--designer)">
+        <span class="dot" style="background:var(--designer)"></span>Designer
+      </a>
+    </div>
+  </div>
+  <div class="hero-peek">
+    <div class="hero-peek-text">Scroll to explore</div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <!-- First set -->
+    <span class="ticker-item"><span class="ticker-sep">✦</span> Prism Drop <span class="ticker-sep">—</span> Time capsules</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> Prism Grind <span class="ticker-sep">—</span> AI goal OS</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> Prism Roast <span class="ticker-sep">—</span> Brutal honest feedback</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> Prism Mood <span class="ticker-sep">—</span> Emotional intelligence</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> Powered by Claude Sonnet 4.6</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> One ecosystem · Four apps</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> VibesAI <span class="ticker-sep">—</span> Vibe-coding platform</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> Designer by Prism <span class="ticker-sep">—</span> AI design system</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> Prism ID · Prism Pass · Prism Social</span>
+    <!-- Duplicate for seamless loop -->
+    <span class="ticker-item"><span class="ticker-sep">✦</span> Prism Drop <span class="ticker-sep">—</span> Time capsules</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> Prism Grind <span class="ticker-sep">—</span> AI goal OS</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> Prism Roast <span class="ticker-sep">—</span> Brutal honest feedback</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> Prism Mood <span class="ticker-sep">—</span> Emotional intelligence</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> Powered by Claude Sonnet 4.6</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> One ecosystem · Four apps</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> VibesAI <span class="ticker-sep">—</span> Vibe-coding platform</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> Designer by Prism <span class="ticker-sep">—</span> AI design system</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> Prism ID · Prism Pass · Prism Social</span>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<main class="content">
+
+  <!-- APPS -->
+  <section class="sec" id="apps">
+    <div class="sl">The apps</div>
+    <h2>Four apps. Built together.</h2>
+    <p class="sec-sub">Each app solves something real. Together, they know you better than any single app ever could.</p>
+    <div class="app-grid">
+
+      <!-- DROP -->
+      <div class="app-card" id="app-drop">
+        <div class="app-card-top" style="background:var(--drop)"></div>
+        <div class="app-icon" style="background:var(--drop-bg)">
+          <svg width="24" height="24" viewBox="0 0 22 22" fill="none">
+            <path d="M11 3C11 3 6 9 6 13a5 5 0 0010 0C16 9 11 3 11 3Z" fill="#6AADDC"/>
+            <circle cx="11" cy="13" r="2" fill="#0c0c0e" opacity=".4"/>
+          </svg>
+        </div>
+        <div class="app-name" style="color:var(--drop)">Prism Drop</div>
+        <div class="app-tag">Time capsule · Memory</div>
+        <p class="app-desc">Lock memories, messages, and photos until a future date. AI writes a letter to your future self. The unlock date is sacred — no one opens it early. Ever.</p>
+        <div class="app-footer">
+          <a href="prism-apps-plan.html" class="app-link">Read the plan →</a>
+          <span class="app-status">Planning</span>
+        </div>
+      </div>
+
+      <!-- GRIND -->
+      <div class="app-card" id="app-grind">
+        <div class="app-card-top" style="background:var(--grind)"></div>
+        <div class="app-icon" style="background:var(--grind-bg)">
+          <svg width="24" height="24" viewBox="0 0 22 22" fill="none">
+            <rect x="4" y="11" width="3.5" height="8" rx="1" fill="#4a9a64"/>
+            <rect x="9.25" y="7" width="3.5" height="12" rx="1" fill="#4a9a64"/>
+            <rect x="14.5" y="3" width="3.5" height="16" rx="1" fill="#6DC98A"/>
+          </svg>
+        </div>
+        <div class="app-name" style="color:var(--grind)">Prism Grind</div>
+        <div class="app-tag">AI goal OS · Productivity</div>
+        <p class="app-desc">Tell it your dream — it builds the roadmap. One focused mission per day, weekly AI coaching, and social accountability. Adapts to your energy so it never makes you feel guilty.</p>
+        <div class="app-footer">
+          <a href="prism-apps-plan.html" class="app-link">Read the plan →</a>
+          <span class="app-status">Planning</span>
+        </div>
+      </div>
+
+      <!-- ROAST -->
+      <div class="app-card" id="app-roast">
+        <div class="app-card-top" style="background:var(--roast)"></div>
+        <div class="app-icon" style="background:var(--roast-bg)">
+          <svg width="24" height="24" viewBox="0 0 22 22" fill="none">
+            <path d="M11 4C11 4 8 8 8 11.5a3 3 0 006 0C14 8 11 4 11 4Z" fill="#E8825A"/>
+          </svg>
+        </div>
+        <div class="app-name" style="color:var(--roast)">Prism Roast</div>
+        <div class="app-tag">AI feedback · Viral utility</div>
+        <p class="app-desc">Upload your work — portfolio, code, essay, bio. Get a specific, honest critique followed by a concrete checklist of exactly what to fix. Funny. Useful. Made to be shared.</p>
+        <div class="app-footer">
+          <a href="prism-apps-plan.html" class="app-link">Read the plan →</a>
+          <span class="app-status">Planning</span>
+        </div>
+      </div>
+
+      <!-- MOOD -->
+      <div class="app-card" id="app-mood">
+        <div class="app-card-top" style="background:var(--mood)"></div>
+        <div class="app-icon" style="background:var(--mood-bg)">
+          <svg width="24" height="24" viewBox="0 0 22 22" fill="none">
+            <circle cx="11" cy="11" r="6" stroke="#C07BC4" stroke-width="1.5" fill="none"/>
+            <circle cx="8.5" cy="9.5" r="1" fill="#C07BC4"/>
+            <circle cx="13.5" cy="9.5" r="1" fill="#C07BC4"/>
+            <path d="M8.5 13.5C8.5 13.5 9.5 15 11 15s2.5-1.5 2.5-1.5" stroke="#C07BC4" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="app-name" style="color:var(--mood)">Prism Mood</div>
+        <div class="app-tag">Emotional intelligence · Wellness</div>
+        <p class="app-desc">10-second daily check-in. AI learns your patterns over time and quietly personalises every other Prism app around how you feel. The invisible glue that makes Prism smarter.</p>
+        <div class="app-footer">
+          <a href="prism-apps-plan.html" class="app-link">Read the plan →</a>
+          <span class="app-status">Planning</span>
+        </div>
+      </div>
+
+      <!-- VIBES AI -->
+      <div class="app-card" id="app-vibes">
+        <div class="app-card-top" style="background:var(--grad)"></div>
+        <div class="app-icon" style="background:var(--vibes-bg)">
+          <svg width="24" height="24" viewBox="0 0 22 22" fill="none">
+            <path d="M11 4l1.8 5.5H18l-4.6 3.3 1.8 5.5L11 15l-4.2 3.3 1.8-5.5L4 9.5h5.2L11 4Z" fill="#E8829A" opacity=".9"/>
+          </svg>
+        </div>
+        <div class="app-name" style="background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">VibesAI</div>
+        <div class="app-tag">Vibe-coding · AI builder</div>
+        <p class="app-desc">Describe what you want to build in plain language — VibesAI writes the code, shows a live preview, and deploys in one tap. No syntax. No setup hell. Just ideas becoming real.</p>
+        <div class="app-footer">
+          <a href="VibesAI_Plan.html" class="app-link">Read the plan →</a>
+          <span class="app-status">Planning</span>
+        </div>
+      </div>
+
+      <!-- DESIGNER -->
+      <div class="app-card" id="app-designer">
+        <div class="app-card-top" style="background:linear-gradient(135deg,#7AAECC,#b39dc0)"></div>
+        <div class="app-icon" style="background:var(--designer-bg)">
+          <svg width="24" height="24" viewBox="0 0 22 22" fill="none">
+            <circle cx="11" cy="11" r="7" stroke="#7AAECC" stroke-width="1.5" fill="none"/>
+            <circle cx="11" cy="11" r="3" stroke="#b39dc0" stroke-width="1.2" fill="none"/>
+            <circle cx="11" cy="4" r="1.2" fill="#7AAECC"/>
+            <circle cx="11" cy="18" r="1.2" fill="#7AAECC"/>
+            <circle cx="4" cy="11" r="1.2" fill="#7AAECC"/>
+            <circle cx="18" cy="11" r="1.2" fill="#7AAECC"/>
+          </svg>
+        </div>
+        <div class="app-name" style="color:var(--designer)">Designer by Prism</div>
+        <div class="app-tag">Design system · AI UI</div>
+        <p class="app-desc">The design foundation for the entire Prism suite. Visual identity, component library, and AI-assisted UI generation — so every Prism app looks and feels like one product.</p>
+        <div class="app-footer">
+          <a href="designer-plan.html" class="app-link">Read the plan →</a>
+          <span class="app-status">Planning</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WHY PRISM -->
+  <section class="sec">
+    <div class="sl">Why Prism</div>
+    <h2>Built different.</h2>
+    <p class="sec-sub">Not four separate apps you happen to have on your phone. One suite that learns who you are.</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <circle cx="9" cy="9" r="6" stroke="var(--purple)" stroke-width="1.5" fill="none"/>
+            <path d="M9 6v3l2 2" stroke="var(--purple)" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Adapts over time</h3>
+        <p>The more you use Prism, the smarter it gets. Mood feeds Grind. Grind creates Drops. The whole suite compounds.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <rect x="3" y="3" width="5" height="5" rx="1.5" fill="var(--blue)" opacity=".7"/>
+            <rect x="10" y="3" width="5" height="5" rx="1.5" fill="var(--pink)" opacity=".7"/>
+            <rect x="3" y="10" width="5" height="5" rx="1.5" fill="var(--pink)" opacity=".7"/>
+            <rect x="10" y="10" width="5" height="5" rx="1.5" fill="var(--blue)" opacity=".7"/>
+          </svg>
+        </div>
+        <h3>One account everywhere</h3>
+        <p>Prism ID is a single login across all apps. One username, one avatar, one subscription if you want it all.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M9 2L11.5 7H16.5L12.5 10.5L14 15.5L9 12.5L4 15.5L5.5 10.5L1.5 7H6.5L9 2Z" fill="var(--grind)" opacity=".8"/>
+          </svg>
+        </div>
+        <h3>AI that respects you</h3>
+        <p>No guilt for missing a day. No fake positivity. Grind recalibrates. Roast is honest but constructive. Mood is warm, not clinical.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M9 3C9 3 6 7 6 10a3 3 0 006 0C12 7 9 3 9 3Z" fill="var(--roast)" opacity=".8"/>
+          </svg>
+        </div>
+        <h3>Viral by nature</h3>
+        <p>Roast cards get shared. Drop unlocks become stories. Grind milestones go public. Growth is baked into how the apps feel to use.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <rect x="3" y="8" width="12" height="1" fill="var(--faint)"/>
+            <rect x="3" y="11" width="8" height="1" fill="var(--faint)"/>
+            <rect x="3" y="5" width="10" height="1" fill="var(--muted)"/>
+          </svg>
+        </div>
+        <h3>Privacy by default</h3>
+        <p>Mood data never leaves Prism servers. No third-party sharing. No ads. No training on your data. Stated clearly on day one.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <circle cx="9" cy="6" r="3" stroke="var(--drop)" stroke-width="1.5" fill="none"/>
+            <path d="M3 16c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="var(--drop)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Made for Gen Z</h3>
+        <p>Not watered-down wellness or productivity theatre. Direct, honest, fast, and social — the way Gen Z actually uses technology.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ECOSYSTEM -->
+  <section class="sec" id="ecosystem">
+    <div class="sl">The ecosystem</div>
+    <h2>How it all connects.</h2>
+    <p class="sec-sub">Every app makes every other app better. This is what sets Prism apart from anything else.</p>
+    <div class="eco-wrap">
+      <div class="eco-grid">
+        <!-- Left: Drop + Grind -->
+        <div class="eco-apps">
+          <div class="eco-app">
+            <span class="eco-dot" style="background:var(--drop)"></span>
+            <div>
+              <div class="eco-name" style="color:var(--drop)">Prism Drop</div>
+              <div class="eco-role">Milestone hits → lock a memory</div>
+            </div>
+          </div>
+          <div class="eco-app">
+            <span class="eco-dot" style="background:var(--grind)"></span>
+            <div>
+              <div class="eco-name" style="color:var(--grind)">Prism Grind</div>
+              <div class="eco-role">Mood adjusts daily mission difficulty</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center: Mood hub -->
+        <div class="eco-center">
+          <div class="eco-hub">
+            <svg width="30" height="30" viewBox="0 0 22 22" fill="none">
+              <circle cx="11" cy="11" r="6" stroke="#C07BC4" stroke-width="1.5" fill="none"/>
+              <circle cx="8.5" cy="9.5" r="1" fill="#C07BC4"/>
+              <circle cx="13.5" cy="9.5" r="1" fill="#C07BC4"/>
+              <path d="M8.5 13.5C8.5 13.5 9.5 15 11 15s2.5-1.5 2.5-1.5" stroke="#C07BC4" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="eco-hub-label" style="color:var(--mood)">Mood API</div>
+          <div style="font-size:12px;color:var(--faint);text-align:center;max-width:120px;line-height:1.4;">Invisible intelligence layer</div>
+        </div>
+
+        <!-- Right: Roast + VibesAI -->
+        <div class="eco-apps">
+          <div class="eco-app">
+            <span class="eco-dot" style="background:var(--roast)"></span>
+            <div>
+              <div class="eco-name" style="color:var(--roast)">Prism Roast</div>
+              <div class="eco-role">Low mood → gentle tone auto-set</div>
+            </div>
+          </div>
+          <div class="eco-app">
+            <span class="eco-dot" style="background:var(--vibes)"></span>
+            <div>
+              <div class="eco-name" style="color:var(--vibes)">VibesAI</div>
+              <div class="eco-role">Roast → one tap fix in VibesAI</div>
+            </div>
+          </div>
+          <div class="eco-app">
+            <span class="eco-dot" style="background:var(--designer)"></span>
+            <div>
+              <div class="eco-name" style="color:var(--designer)">Designer</div>
+              <div class="eco-role">Visual foundation for all apps</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Connection notes -->
+      <div style="margin-top:28px;padding-top:24px;border-top:0.5px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="eco-line"><span class="eco-line-dot" style="background:var(--mood)"></span><span><strong style="color:var(--mood)">Mood → Grind:</strong> Low energy = lighter mission. High energy = stretch mission.</span></div>
+        <div class="eco-line"><span class="eco-line-dot" style="background:var(--grind)"></span><span><strong style="color:var(--grind)">Grind → Drop:</strong> "You hit phase 1 — lock this moment?"</span></div>
+        <div class="eco-line"><span class="eco-line-dot" style="background:var(--mood)"></span><span><strong style="color:var(--mood)">Mood → Drop:</strong> Score 4–5 triggers a "today feels special — capture it" prompt.</span></div>
+        <div class="eco-line"><span class="eco-line-dot" style="background:var(--roast)"></span><span><strong style="color:var(--roast)">Roast → VibesAI:</strong> One tap sends roast feedback as the first prompt. Fix in seconds.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section class="sec" id="roadmap">
+    <div class="sl">Build order</div>
+    <h2>How we're building it.</h2>
+    <p class="sec-sub">Recommended sequence: lowest effort, highest impact first. Each phase compounds the next.</p>
+    <div class="roadmap">
+      <div class="rm-item">
+        <div class="rm-left">
+          <div class="rm-num active">1</div>
+          <div class="rm-line"></div>
+        </div>
+        <div class="rm-body">
+          <div class="rm-phase">Phase 1 — First to ship</div>
+          <h3>Prism Roast MVP</h3>
+          <p>Text and URL roasts, tone slider, upgrade checklist, shareable card. Lowest build effort — highest viral return. Ships first and markets everything else.</p>
+          <div class="rm-apps">
+            <span class="rm-app-tag" style="background:var(--roast-bg);color:var(--roast)">Roast</span>
+          </div>
+        </div>
+      </div>
+      <div class="rm-item">
+        <div class="rm-left">
+          <div class="rm-num">2</div>
+          <div class="rm-line"></div>
+        </div>
+        <div class="rm-body">
+          <div class="rm-phase">Phase 2 — The glue</div>
+          <h3>Prism Mood MVP</h3>
+          <p>Daily check-in, 30-day history, Mood API endpoint. Build this before Grind or Drop — everything else depends on it. Small effort, massive suite value.</p>
+          <div class="rm-apps">
+            <span class="rm-app-tag" style="background:var(--mood-bg);color:var(--mood)">Mood</span>
+          </div>
+        </div>
+      </div>
+      <div class="rm-item">
+        <div class="rm-left">
+          <div class="rm-num">3</div>
+          <div class="rm-line"></div>
+        </div>
+        <div class="rm-body">
+          <div class="rm-phase">Phase 3 — Retention engine</div>
+          <h3>Prism Drop MVP</h3>
+          <p>Personal capsules, lock dates, AI letter writer, unlock notifications. Once a capsule is locked, no one uninstalls. The strongest retention mechanic possible.</p>
+          <div class="rm-apps">
+            <span class="rm-app-tag" style="background:var(--drop-bg);color:var(--drop)">Drop</span>
+            <span class="rm-app-tag" style="background:var(--mood-bg);color:var(--mood)">Mood integration</span>
+          </div>
+        </div>
+      </div>
+      <div class="rm-item">
+        <div class="rm-left">
+          <div class="rm-num">4</div>
+        </div>
+        <div class="rm-body">
+          <div class="rm-phase">Phase 4 — Long-term engagement</div>
+          <h3>Prism Grind MVP</h3>
+          <p>Goal intake, Claude roadmap generation, daily mission, XP tracking, weekly AI debrief. Highest complexity — but strongest long-term daily engagement.</p>
+          <div class="rm-apps">
+            <span class="rm-app-tag" style="background:var(--grind-bg);color:var(--grind)">Grind</span>
+            <span class="rm-app-tag" style="background:var(--mood-bg);color:var(--mood)">Mood integration</span>
+            <span class="rm-app-tag" style="background:var(--drop-bg);color:var(--drop)">Drop integration</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANNING DOCS -->
+  <section class="sec" id="docs">
+    <div class="sl">Planning docs</div>
+    <h2>Read the full plans.</h2>
+    <p class="sec-sub">Detailed specs, tech stacks, AI design, open questions, and roadmaps for every app.</p>
+    <div class="docs-grid">
+      <a href="prism-apps-plan.html" class="doc-card">
+        <div class="doc-icon" style="background:var(--surface2);border:.5px solid var(--border2)">
+          <svg width="20" height="20" viewBox="0 0 22 22" fill="none">
+            <path d="M4 6a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V6Z" stroke="var(--muted)" stroke-width="1.2" fill="none"/>
+            <path d="M8 10h6M8 13h4" stroke="var(--muted)" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="doc-body">
+          <h3>Prism Apps Plan</h3>
+          <p>Drop · Grind · Roast · Mood — all four app specs</p>
+        </div>
+        <span class="doc-arrow">→</span>
+      </a>
+      <a href="VibesAI_Plan.html" class="doc-card">
+        <div class="doc-icon" style="background:var(--vibes-bg);border:.5px solid rgba(232,130,154,0.2)">
+          <svg width="20" height="20" viewBox="0 0 22 22" fill="none">
+            <path d="M11 4l1.8 5.5H18l-4.6 3.3 1.8 5.5L11 15l-4.2 3.3 1.8-5.5L4 9.5h5.2L11 4Z" fill="#E8829A" opacity=".8"/>
+          </svg>
+        </div>
+        <div class="doc-body">
+          <h3>VibesAI Plan</h3>
+          <p>Vibe-coding AI builder · iOS · Web · Desktop</p>
+        </div>
+        <span class="doc-arrow">→</span>
+      </a>
+      <a href="designer-plan.html" class="doc-card">
+        <div class="doc-icon" style="background:var(--designer-bg);border:.5px solid rgba(122,174,204,0.2)">
+          <svg width="20" height="20" viewBox="0 0 22 22" fill="none">
+            <circle cx="11" cy="11" r="7" stroke="#7AAECC" stroke-width="1.2" fill="none"/>
+            <circle cx="11" cy="11" r="2.5" stroke="#b39dc0" stroke-width="1.2" fill="none"/>
+          </svg>
+        </div>
+        <div class="doc-body">
+          <h3>Designer Plan</h3>
+          <p>Design system · Visual identity · Component library</p>
+        </div>
+        <span class="doc-arrow">→</span>
+      </a>
+      <div class="doc-card" style="opacity:.4;cursor:default;">
+        <div class="doc-icon" style="background:var(--surface2);border:.5px solid var(--border2)">
+          <svg width="20" height="20" viewBox="0 0 22 22" fill="none">
+            <circle cx="11" cy="11" r="7" stroke="var(--faint)" stroke-width="1.2" fill="none" stroke-dasharray="2 2"/>
+          </svg>
+        </div>
+        <div class="doc-body">
+          <h3>More docs coming</h3>
+          <p>Prism Social, Prism ID, Prism Pass plans</p>
+        </div>
+        <span class="doc-arrow" style="opacity:.4">→</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-brand">PRISM SUITE</div>
+  <div class="footer-note">Planning — May 2026 · Powered by Claude Sonnet 4.6</div>
+</footer>
+
+</body>
+</html>
