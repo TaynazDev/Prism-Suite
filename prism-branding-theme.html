@@ -254,5 +254,54 @@ code {
     </ul>
   </div>
 </div>
+<script>
+(function () {
+  if (document.getElementById('prism-nav-overflow-style')) return;
+  const style = document.createElement('style');
+  style.id = 'prism-nav-overflow-style';
+  style.textContent = `
+    .nav-toggle{display:none;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;border:0.5px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04);color:inherit;font-size:18px;line-height:1;cursor:pointer;margin-left:auto;}
+    nav.is-collapsed .nav-toggle,.home-nav.is-collapsed .nav-toggle{display:inline-flex;}
+    nav.is-collapsed .nav-pill,.home-nav.is-collapsed .nav-pill{display:none;}
+    nav.is-collapsed>.nav-links,.home-nav.is-collapsed>.nav-links{display:none;position:absolute;top:56px;left:12px;right:12px;transform:none;max-width:none;flex-direction:column;align-items:stretch;gap:6px;padding:10px;border-radius:12px;border:0.5px solid rgba(255,255,255,0.1);background:rgba(12,12,14,0.96);z-index:120;overflow:visible;}
+    nav.is-collapsed.menu-open>.nav-links,.home-nav.is-collapsed.menu-open>.nav-links{display:flex;}
+    nav.is-collapsed>.nav-links a,.home-nav.is-collapsed>.nav-links a{display:block;width:100%;text-align:left;}
+  `;
+  document.head.appendChild(style);
+  const nav = document.querySelector('.home-nav, .nav, body > nav:not(.subnav)');
+  if (!nav) return;
+  const links = nav.querySelector('.nav-links');
+  const brand = nav.querySelector('.nav-brand');
+  if (!links || !brand) return;
+  let toggle = nav.querySelector('.nav-toggle');
+  if (!toggle) {
+    toggle = document.createElement('button');
+    toggle.className = 'nav-toggle';
+    toggle.type = 'button';
+    toggle.setAttribute('aria-label', 'Toggle menu');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.innerHTML = '&#9776;';
+    nav.insertBefore(toggle, links);
+  }
+  const closeMenu = function () { nav.classList.remove('menu-open'); toggle.setAttribute('aria-expanded', 'false'); };
+  const updateMode = function () {
+    closeMenu(); nav.classList.remove('is-collapsed');
+    const navStyles = getComputedStyle(nav);
+    const padLeft = parseFloat(navStyles.paddingLeft) || 0;
+    const padRight = parseFloat(navStyles.paddingRight) || 0;
+    const needed = padLeft + padRight + brand.offsetWidth + links.scrollWidth + ((nav.querySelector('.nav-pill') || {}).offsetWidth || 0) + 28;
+    if (needed > nav.clientWidth) nav.classList.add('is-collapsed');
+  };
+  toggle.addEventListener('click', function () {
+    if (!nav.classList.contains('is-collapsed')) return;
+    const open = nav.classList.toggle('menu-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('click', function (e) { if (!nav.contains(e.target)) closeMenu(); });
+  window.addEventListener('resize', updateMode);
+  window.addEventListener('orientationchange', updateMode);
+  updateMode();
+})();
+</script>
 </body>
 </html>
