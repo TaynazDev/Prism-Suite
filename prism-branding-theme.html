@@ -15,7 +15,9 @@
   --surface3: #202026;
   --border: rgba(255,255,255,0.06);
   --border2: rgba(255,255,255,0.11);
+  --glass-border: rgba(255,255,255,0.08);
   --text: #eeecf4;
+  --text-2: rgba(238,236,244,0.6);
   --muted: rgba(238,236,244,0.6);
   --faint: rgba(238,236,244,0.3);
 
@@ -40,6 +42,64 @@ body {
   font-size: 15px;
   line-height: 1.7;
 }
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(12,12,14,0.88);
+  backdrop-filter: blur(20px);
+  border-bottom: 0.5px solid var(--border);
+  padding: 0 40px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-brand {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2px;
+  list-style: none;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 65vw;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav-links::-webkit-scrollbar { display: none; }
+
+.nav-link {
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+  border: none;
+  background: transparent;
+  transition: all .15s;
+  white-space: nowrap;
+}
+
+.nav-link:hover { color: var(--text); background: var(--surface2); }
 
 .page {
   max-width: 980px;
@@ -127,6 +187,19 @@ code {
 </style>
 </head>
 <body>
+<nav class="nav">
+  <a href="index.html" class="nav-brand"><img src="prism logo dark mode.png" alt="Prism" style="height:24px;width:24px;object-fit:contain;border-radius:6px;">PRISM SUITE</a>
+  <ul class="nav-links">
+    <li><a href="prism-apps-plan.html" class="nav-link">Expansion Plan</a></li>
+    <li><a href="VibesAI_Plan.html" class="nav-link">VibesAI</a></li>
+    <li><a href="designer-plan.html" class="nav-link">Designer</a></li>
+    <li><a href="prism-social-plan.html" class="nav-link">Social</a></li>
+    <li><a href="prism-vault-plan.html" class="nav-link">Vault</a></li>
+    <li><a href="prism-geo-plan.html" class="nav-link">Geo</a></li>
+    <li><a href="working-apps.html" class="nav-link">Live Apps</a></li>
+    <li><a href="planning-docs.html" class="nav-link">Docs Hub</a></li>
+  </ul>
+</nav>
 <div class="page">
   <div class="brand">PRISM SUITE</div>
   <h1>Branding + Theme Spec</h1>

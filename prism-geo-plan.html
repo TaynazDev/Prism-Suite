@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prism Geo — App Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0f;
+    --bg2: #111114;
+    --bg3: #18181c;
+    --glass: rgba(255,255,255,0.04);
+    --glass-border: rgba(255,255,255,0.08);
+    --glass-border-hover: rgba(255,255,255,0.14);
+    --text: #f0f0f2;
+    --text-2: #9999a8;
+    --text-3: #55556a;
+    --teal: #5BBFB5;
+    --blue: #7AAECC;
+    --grad: linear-gradient(135deg, #5BBFB5, #7AAECC);
+    --grad-subtle: linear-gradient(135deg, rgba(91,191,181,0.15), rgba(122,174,204,0.15));
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; }
+
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(12,12,14,0.88);
+    backdrop-filter: blur(20px);
+    border-bottom: 0.5px solid rgba(255,255,255,0.06);
+    padding: 0 40px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-brand {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background: linear-gradient(135deg,#E8829A 0%,#b39dc0 50%,#7AAECC 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .nav-links { display: flex; gap: 2px; list-style: none; position: absolute; left: 50%; transform: translateX(-50%); max-width: 65vw; overflow-x: auto; scrollbar-width: none; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a { padding: 6px 14px; border-radius: 8px; font-size: 13px; color: rgba(238,236,244,0.5); text-decoration: none; border: none; background: transparent; transition: all .15s; white-space: nowrap; }
+  .nav-links a:hover { color: var(--text); background: var(--bg3); }
+
+  .hero {
+    padding: 64px 2rem 80px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 2rem;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .hero-eyebrow span {
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--grad);
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 50px;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+  }
+
+  .hero h1 .grad {
+    background: var(--grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-desc {
+    font-size: 18px;
+    color: var(--text-2);
+    max-width: 560px;
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+  }
+
+  .meta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .meta-pill {
+    font-size: 12px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    color: var(--text-2);
+    letter-spacing: 0.02em;
+  }
+
+  .meta-pill.live {
+    border-color: rgba(91,191,181,0.4);
+    background: rgba(91,191,181,0.1);
+    color: var(--teal);
+  }
+
+  section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 2rem 80px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .glass-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 1.75rem;
+    transition: border-color 0.2s;
+  }
+
+  .glass-card:hover { border-color: var(--glass-border-hover); }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin-top: 1.5rem;
+  }
+
+  .feature-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    transition: border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature-card:hover { border-color: var(--glass-border-hover); }
+
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: var(--grad);
+    opacity: 0.4;
+  }
+
+  .feature-icon { font-size: 22px; margin-bottom: 12px; display: block; }
+
+  .feature-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .feature-desc { font-size: 13px; color: var(--text-2); line-height: 1.6; }
+
+  .stack-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.5rem;
+    font-size: 14px;
+  }
+
+  .stack-table tr { border-bottom: 1px solid var(--glass-border); }
+  .stack-table tr:last-child { border-bottom: none; }
+
+  .stack-table td { padding: 14px 0; vertical-align: top; }
+
+  .stack-table td:first-child {
+    width: 120px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding-right: 1rem;
+  }
+
+  .stack-table td:nth-child(2) {
+    width: 180px;
+    color: var(--teal);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding-right: 1rem;
+  }
+
+  .stack-table td:last-child { color: var(--text-2); font-size: 13px; }
+
+  .roadmap {
+    display: flex;
+    flex-direction: column;
+    margin-top: 1.5rem;
+    position: relative;
+  }
+
+  .roadmap::before {
+    content: '';
+    position: absolute;
+    left: 18px; top: 36px; bottom: 36px;
+    width: 1px;
+    background: var(--glass-border);
+  }
+
+  .roadmap-item { display: flex; gap: 1.5rem; padding: 1.25rem 0; }
+
+  .roadmap-dot {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--bg3);
+    border: 1px solid var(--glass-border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    color: var(--text-3);
+    flex-shrink: 0;
+    position: relative; z-index: 1;
+  }
+
+  .roadmap-dot.active {
+    background: var(--grad-subtle);
+    border-color: rgba(91,191,181,0.3);
+    color: var(--teal);
+  }
+
+  .roadmap-content h4 {
+    font-size: 14px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .roadmap-content p { font-size: 13px; color: var(--text-2); line-height: 1.5; }
+
+  .phase-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+
+  .phase-live {
+    background: rgba(91,191,181,0.12);
+    border: 1px solid rgba(91,191,181,0.25);
+    color: var(--teal);
+  }
+
+  .phase-next {
+    background: rgba(122,174,204,0.08);
+    border: 1px solid rgba(122,174,204,0.2);
+    color: var(--blue);
+  }
+
+  .phase-future {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    color: var(--text-3);
+  }
+
+  .questions-list { display: flex; flex-direction: column; gap: 10px; margin-top: 1.5rem; }
+
+  .question-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 1rem 1.25rem;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+  }
+
+  .q-icon {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: rgba(91,191,181,0.1);
+    border: 1px solid rgba(91,191,181,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700;
+    color: var(--teal);
+    flex-shrink: 0; margin-top: 1px;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .question-item p { font-size: 13px; color: var(--text-2); line-height: 1.5; }
+
+  .question-item strong {
+    color: var(--text);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 2px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+  }
+
+  .connections-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-top: 1.5rem;
+  }
+
+  .connection-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 1.25rem;
+  }
+
+  .connection-app {
+    font-size: 12px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    color: var(--teal);
+    margin-bottom: 6px;
+  }
+
+  .connection-desc { font-size: 12px; color: var(--text-2); line-height: 1.5; }
+
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(120px);
+    opacity: 0.09;
+  }
+
+  .orb-1 { width: 500px; height: 500px; background: #5BBFB5; top: -200px; right: -100px; }
+  .orb-2 { width: 400px; height: 400px; background: #7AAECC; bottom: 0; left: -100px; }
+
+  hr {
+    border: none;
+    border-top: 1px solid var(--glass-border);
+    max-width: 900px;
+    margin: 0 auto 80px;
+  }
+
+  .main-content { position: relative; z-index: 1; }
+
+  @media (max-width: 700px) {
+    .hero { padding: 40px 1.25rem 60px; }
+    section { padding: 0 1.25rem 60px; }
+    .hero h1 { font-size: 36px; }
+    nav { padding: 0 1.25rem; }
+    .features-grid, .connections-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<nav>
+  <a href="index.html" class="nav-brand" style="text-decoration:none;display:flex;align-items:center;gap:8px;">
+    <img src="prism logo dark mode.png" alt="Prism" style="height:24px;width:24px;object-fit:contain;border-radius:6px;">
+    Prism Suite
+  </a>
+  <ul class="nav-links">
+    <li><a href="prism-apps-plan.html">Expansion Plan</a></li>
+    <li><a href="VibesAI_Plan.html">VibesAI</a></li>
+    <li><a href="designer-plan.html">Designer</a></li>
+    <li><a href="prism-social-plan.html">Social</a></li>
+    <li><a href="prism-vault-plan.html">Vault</a></li>
+    <li><a href="prism-geo-plan.html">Geo</a></li>
+    <li><a href="working-apps.html">Live Apps</a></li>
+    <li><a href="planning-docs.html">Docs Hub</a></li>
+  </ul>
+</nav>
+
+<div class="main-content">
+
+  <!-- HERO -->
+  <div class="hero" id="overview">
+    <div class="hero-eyebrow">
+      <span></span>
+      Prism Suite — App Plan
+    </div>
+    <h1><span class="grad">Prism Geo</span></h1>
+    <p class="hero-desc">
+      An interactive world map with real-time weather, local time, and city search. Flightradar24-inspired design with Apple Weather-style widgets and infinite horizontal scrolling.
+    </p>
+    <div class="meta-row">
+      <div class="meta-pill live">● Live — v3.0</div>
+      <div class="meta-pill">Interactive Map · Geo</div>
+      <div class="meta-pill">D3.js · TopoJSON</div>
+      <div class="meta-pill">Vanilla JS</div>
+      <div class="meta-pill">Web</div>
+      <a href="https://taynazdev.github.io/PrismGeo/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+        <div class="meta-pill" style="cursor:pointer;border-color:rgba(91,191,181,0.2);">Live demo →</div>
+      </a>
+      <a href="https://github.com/TaynazDev/PrismGeo" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+        <div class="meta-pill" style="cursor:pointer;">GitHub →</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- AT A GLANCE -->
+  <section>
+    <div class="section-label">At a glance</div>
+    <div class="glass-card">
+      <p style="color:var(--text-2);font-size:14px;line-height:1.7;max-width:680px;">
+        Single-file app — no build step, no framework. D3.js renders the SVG world map with 5 seamless copies for infinite horizontal scrolling. 
+        Weather data from Open-Meteo (no API key required). Country data from REST Countries API. User location auto-detected on load via ipapi.co.
+      </p>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="section-label">Core features</div>
+    <div class="features-grid">
+
+      <div class="feature-card">
+        <span class="feature-icon">🗺️</span>
+        <div class="feature-title">Interactive World Map</div>
+        <div class="feature-desc">Click any country to select it with visual feedback. Infinite horizontal scrolling via 5 seamless map copies. Vertical panning when zoomed in. macOS-style dock for zoom controls.</div>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon">🌤️</span>
+        <div class="feature-title">Real-Time Weather</div>
+        <div class="feature-desc">Apple Weather-style widget with dynamic icons — sun, moon, clouds, rain, snow, thunder, fog. Temperature, humidity, wind speed, and conditions. Day/night detection for accurate icons.</div>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon">🕐</span>
+        <div class="feature-title">Local Time & Timezones</div>
+        <div class="feature-desc">Live local time display for any selected city. Timezone meridian lines shown on the map with UTC offset labels. Timezone data pulled from REST Countries API.</div>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon">🔍</span>
+        <div class="feature-title">Search</div>
+        <div class="feature-desc">Real-time search for countries and cities with instant filtering. Debounced input (300ms). Click any result to select and centre the map. Search bar on the right sidebar.</div>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon">🏙️</span>
+        <div class="feature-title">City Selector</div>
+        <div class="feature-desc">Dropdown to switch between major cities within any country. Weather, time, and icons update instantly. 12+ countries with major cities database (USA, UK, China, India, Japan, Brazil, and more).</div>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon">🛰️</span>
+        <div class="feature-title">Satellite Mode</div>
+        <div class="feature-desc">Toggle between map view and satellite imagery. 5 seamless satellite copies for infinite scrolling. Supports local satellite.jpg/png with automatic fallback to remote sources.</div>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon">🌍</span>
+        <div class="feature-title">Country Info Panel</div>
+        <div class="feature-desc">Flag, population, and Wikipedia link for any selected country. Terrain-based country coloring — deserts in sandy tans, rainforests in deep greens. Country name labels at map centroids.</div>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon">📍</span>
+        <div class="feature-title">Auto-Geolocation</div>
+        <div class="feature-desc">Detects the user's country on page load using ipapi.co. Map centres and highlights the user's country automatically. No sign-in required.</div>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon">🌐</span>
+        <div class="feature-title">Geographic Reference Lines</div>
+        <div class="feature-desc">Equator, Tropics of Cancer and Capricorn, Arctic and Antarctic Circles rendered on the map. Timezone meridian lines with UTC offset labels for spatial context.</div>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon">✨</span>
+        <div class="feature-title">Splash Screen</div>
+        <div class="feature-desc">Animated splash screen on load with paint splash effect and a progress bar. Sets the tone before the map renders.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TECH STACK -->
+  <section id="tech">
+    <div class="section-label">Tech stack</div>
+    <div class="glass-card">
+      <table class="stack-table">
+        <tr>
+          <td>Rendering</td>
+          <td>D3.js v7</td>
+          <td>SVG world map, zoom/pan, infinite scrolling via 5 map copies, country fill and label rendering.</td>
+        </tr>
+        <tr>
+          <td>Map Data</td>
+          <td>TopoJSON v3</td>
+          <td>world-atlas world map data. Country borders, centroids for label placement.</td>
+        </tr>
+        <tr>
+          <td>Country API</td>
+          <td>REST Countries v3.1</td>
+          <td>Country names, flags, populations, timezone data. No API key required.</td>
+        </tr>
+        <tr>
+          <td>Weather API</td>
+          <td>Open-Meteo</td>
+          <td>Real-time weather data — temperature, humidity, wind speed, conditions. Free, no API key required.</td>
+        </tr>
+        <tr>
+          <td>Geolocation</td>
+          <td>ipapi.co</td>
+          <td>Detects user's country on page load for auto-selection and map centering.</td>
+        </tr>
+        <tr>
+          <td>Frontend</td>
+          <td>HTML5 · CSS3 · Vanilla JS</td>
+          <td>Single-file architecture. No build step, no framework. Glassmorphism-inspired UI.</td>
+        </tr>
+        <tr>
+          <td>Typography</td>
+          <td>Google Fonts — Splash</td>
+          <td>Branding display font by Robert Leuschke.</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- SUITE CONNECTIONS -->
+  <section>
+    <div class="section-label">Suite connections</div>
+    <p style="font-size:14px;color:var(--text-2);margin-bottom:1rem;">
+      Geo is currently standalone. Planned integrations when Prism ID ships.
+    </p>
+    <div class="connections-grid">
+      <div class="connection-card">
+        <div class="connection-app">Prism Drop →</div>
+        <div class="connection-desc">Pin a location to a Drop capsule. Unlock a memory tied to a specific place — "This is where I was when it happened."</div>
+      </div>
+      <div class="connection-card">
+        <div class="connection-app">Prism Mood →</div>
+        <div class="connection-desc">Log mood with a location. Over time, Mood could surface patterns — "You feel better when you're near the coast" or "Your energy drops in winter timezones."</div>
+      </div>
+      <div class="connection-card">
+        <div class="connection-app">Prism Grind →</div>
+        <div class="connection-desc">Travel goals ("Visit 10 countries") tracked as active Grind missions. Geo checks off countries as visited when the user lands there.</div>
+      </div>
+      <div class="connection-card">
+        <div class="connection-app">Prism ID →</div>
+        <div class="connection-desc">Visited countries saved to user profile. Cross-device sync of saved locations and travel history via Prism ID single sign-on.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPEN QUESTIONS -->
+  <section>
+    <div class="section-label">Open questions</div>
+    <div class="questions-list">
+      <div class="question-item">
+        <div class="q-icon">?</div>
+        <div>
+          <strong>Prism Suite integration depth</strong>
+          <p>Geo is currently a standalone utility. How tightly should it integrate — location tagging in Drop/Mood, or just a linked app under Prism ID?</p>
+        </div>
+      </div>
+      <div class="question-item">
+        <div class="q-icon">?</div>
+        <div>
+          <strong>Saved / visited countries</strong>
+          <p>A "mark as visited" feature would add strong retention. Should this be local-only (localStorage) or synced to Prism ID from day one?</p>
+        </div>
+      </div>
+      <div class="question-item">
+        <div class="q-icon">?</div>
+        <div>
+          <strong>Expanding the city database</strong>
+          <p>Currently 12+ countries with major cities. Expanding to full global coverage requires either a larger static dataset or a live city search API (e.g. GeoDB Cities).</p>
+        </div>
+      </div>
+      <div class="question-item">
+        <div class="q-icon">?</div>
+        <div>
+          <strong>Mobile UX for the map</strong>
+          <p>Touch gestures (pinch to zoom, swipe to pan) on mobile need testing against the infinite-scroll logic. Sidebar layout may need a full rethink for small screens.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section id="roadmap">
+    <div class="section-label">Roadmap</div>
+    <div class="roadmap">
+
+      <div class="roadmap-item">
+        <div class="roadmap-dot active">1</div>
+        <div class="roadmap-content">
+          <div class="phase-badge phase-live">Live — v3.0.0</div>
+          <h4>Interactive world map</h4>
+          <p>Click-to-select countries, real-time weather, local time, city dropdown, satellite mode, search, auto-geolocation, reference lines, animated splash screen.</p>
+        </div>
+      </div>
+
+      <div class="roadmap-item">
+        <div class="roadmap-dot">2</div>
+        <div class="roadmap-content">
+          <div class="phase-badge phase-next">Next up</div>
+          <h4>Visited countries tracker</h4>
+          <p>Mark countries as visited. Travel stats — count, continents covered, percentage of world. Shareable travel map card. Saved locally first, synced when Prism ID ships.</p>
+        </div>
+      </div>
+
+      <div class="roadmap-item">
+        <div class="roadmap-dot">3</div>
+        <div class="roadmap-content">
+          <div class="phase-badge phase-next">Next up</div>
+          <h4>Expanded city database</h4>
+          <p>Full global city coverage via a static dataset or GeoDB Cities API. City search across all countries, not just the 12+ currently supported.</p>
+        </div>
+      </div>
+
+      <div class="roadmap-item">
+        <div class="roadmap-dot">4</div>
+        <div class="roadmap-content">
+          <div class="phase-badge phase-future">Planned</div>
+          <h4>Prism ID integration</h4>
+          <p>Cross-device sync of visited countries and saved locations. Geo appears on the Prism profile alongside other app activity.</p>
+        </div>
+      </div>
+
+      <div class="roadmap-item">
+        <div class="roadmap-dot">5</div>
+        <div class="roadmap-content">
+          <div class="phase-badge phase-future">Planned</div>
+          <h4>Suite integrations</h4>
+          <p>Location tagging in Drop capsules. Mood check-ins tied to place. Travel goals as active Grind missions. Geo becomes the spatial layer of the Prism suite.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr>
+
+  <section style="padding-bottom:48px;">
+    <p style="font-size:12px;color:var(--text-3);font-family:'Space Grotesk',sans-serif;">
+      PRISM SUITE — APP PLAN &nbsp;·&nbsp; Prism Geo &nbsp;·&nbsp; Interactive Map · Geo · Vanilla JS &nbsp;·&nbsp; May 2026
+    </p>
+  </section>
+
+</div>
+</body>
+</html>

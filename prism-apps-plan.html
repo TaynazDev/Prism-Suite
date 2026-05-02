@@ -11,9 +11,15 @@
 body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.7;min-height:100vh;}
 .nav{position:sticky;top:0;z-index:100;background:rgba(12,12,14,0.88);backdrop-filter:blur(20px);border-bottom:0.5px solid var(--border);padding:0 40px;display:flex;align-items:center;height:56px;gap:0;}
 .nav-brand{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-right:28px;white-space:nowrap;}
-.nav-tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;}
-.nav-tabs::-webkit-scrollbar{display:none;}
-.nav-tab{padding:6px 16px;border-radius:8px;font-size:13px;color:var(--muted);cursor:pointer;border:none;background:transparent;white-space:nowrap;transition:all .15s;display:flex;align-items:center;gap:7px;}
+.nav-links{display:flex;gap:2px;position:absolute;left:50%;transform:translateX(-50%);max-width:65vw;overflow-x:auto;scrollbar-width:none;}
+.nav-links::-webkit-scrollbar{display:none;}
+.nav-link{padding:6px 14px;border-radius:8px;font-size:13px;color:var(--muted);cursor:pointer;border:none;background:transparent;white-space:nowrap;transition:all .15s;display:flex;align-items:center;gap:7px;text-decoration:none;}
+.nav-link:hover{color:var(--text);background:var(--surface2);}
+
+.subnav{position:sticky;top:56px;z-index:99;background:rgba(12,12,14,0.88);backdrop-filter:blur(20px);border-bottom:0.5px solid var(--border);padding:0 40px;display:flex;align-items:center;height:48px;}
+.subnav-tabs{display:flex;gap:2px;max-width:100%;overflow-x:auto;scrollbar-width:none;}
+.subnav-tabs::-webkit-scrollbar{display:none;}
+.nav-tab{padding:6px 16px;border-radius:8px;font-size:13px;color:var(--muted);cursor:pointer;border:none;background:transparent;white-space:nowrap;transition:all .15s;display:flex;align-items:center;gap:7px;text-decoration:none;}
 .nav-tab:hover{color:var(--text);background:var(--surface2);}
 .nav-tab.active{color:var(--text);background:var(--surface2);font-weight:500;}
 .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
@@ -86,13 +92,26 @@ code{background:var(--surface2);padding:2px 8px;border-radius:5px;font-size:13px
 .dr{display:flex;gap:8px;margin-bottom:8px;align-items:flex-start;}
 .dd{width:5px;height:5px;border-radius:50%;background:var(--faint);flex-shrink:0;margin-top:7px;}
 .dr p{font-size:13px;color:var(--muted);line-height:1.5;}
-@media(max-width:700px){.nav{padding:0 16px;}.hero,.content{padding-left:20px;padding-right:20px;}h1{font-size:34px;}.g2,.g3,.fg,.sg,.ovg{grid-template-columns:1fr;}}
+@media(max-width:700px){.nav,.subnav{padding:0 16px;}.hero,.content{padding-left:20px;padding-right:20px;}h1{font-size:34px;}.g2,.g3,.fg,.sg,.ovg{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
 <nav class="nav">
-  <a href="index.html" class="nav-brand" style="text-decoration:none;">PRISM SUITE</a>
-  <div class="nav-tabs">
+  <a href="index.html" class="nav-brand" style="text-decoration:none;display:flex;align-items:center;gap:8px;"><img src="prism logo dark mode.png" alt="Prism" style="height:24px;width:24px;object-fit:contain;border-radius:6px;">PRISM SUITE</a>
+  <div class="nav-links">
+    <a href="prism-apps-plan.html" class="nav-link">Expansion Plan</a>
+    <a href="VibesAI_Plan.html" class="nav-link">VibesAI</a>
+    <a href="designer-plan.html" class="nav-link">Designer</a>
+    <a href="prism-social-plan.html" class="nav-link">Social</a>
+    <a href="prism-vault-plan.html" class="nav-link">Vault</a>
+    <a href="prism-geo-plan.html" class="nav-link">Geo</a>
+    <a href="working-apps.html" class="nav-link">Live Apps</a>
+    <a href="planning-docs.html" class="nav-link">Docs Hub</a>
+  </div>
+</nav>
+
+<nav class="subnav">
+  <div class="subnav-tabs">
     <button class="nav-tab active" onclick="sp('overview',this)">Overview</button>
     <button class="nav-tab" onclick="sp('drop',this)"><span class="dot" style="background:var(--drop)"></span>Prism Drop</button>
     <button class="nav-tab" onclick="sp('grind',this)"><span class="dot" style="background:var(--grind)"></span>Prism Grind</button>

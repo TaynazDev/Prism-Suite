@@ -17,8 +17,10 @@
     --surface: #141417;
     --surface2: #1a1a1f;
     --border: rgba(255,255,255,0.07);
+    --glass-border: rgba(255,255,255,0.08);
     --border-accent: rgba(255,255,255,0.13);
     --text: #f0eff4;
+    --text-2: rgba(240,239,244,0.6);
     --text-muted: rgba(240,239,244,0.55);
     --text-faint: rgba(240,239,244,0.3);
   }
@@ -300,13 +302,19 @@
     .grid-2, .grid-3, .feature-grid, .suite-grid { grid-template-columns: 1fr 1fr; }
   }
   .home-nav{
-    position:sticky;top:0;z-index:100;
-    background:rgba(13,13,15,0.88);backdrop-filter:blur(20px);
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(12,12,14,0.88);
+    backdrop-filter:blur(20px);
     border-bottom:0.5px solid var(--border);
-    padding:0 48px;height:56px;
-    display:flex;align-items:center;
+    padding:0 40px;
+    height:56px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
   }
-  .home-nav a{
+  .home-nav .nav-brand{
     font-family:'Syne',sans-serif;
     font-size:14px;font-weight:800;letter-spacing:.05em;
     text-transform:uppercase;
@@ -315,12 +323,37 @@
     background-clip:text;
     text-decoration:none;
   }
+  .home-nav .nav-links{display:flex;gap:2px;max-width:65vw;overflow-x:auto;scrollbar-width:none;list-style:none;}
+  .home-nav .nav-links{position:absolute;left:50%;transform:translateX(-50%);}
+  .home-nav .nav-links::-webkit-scrollbar{display:none;}
+  .home-nav .nav-link{
+    padding:6px 14px;
+    border-radius:8px;
+    font-size:13px;
+    color:var(--text-muted);
+    text-decoration:none;
+    border:none;
+    background:transparent;
+    transition:all .15s;
+    white-space:nowrap;
+  }
+  .home-nav .nav-link:hover{color:var(--text);background:var(--surface2);}
 </style>
 </head>
 <body>
 
 <nav class="home-nav">
-  <a href="index.html">PRISM SUITE</a>
+  <a href="index.html" class="nav-brand" style="display:flex;align-items:center;gap:8px;"><img src="prism logo dark mode.png" alt="Prism" style="height:24px;width:24px;object-fit:contain;border-radius:6px;">PRISM SUITE</a>
+  <ul class="nav-links">
+    <li><a href="prism-apps-plan.html" class="nav-link">Expansion Plan</a></li>
+    <li><a href="VibesAI_Plan.html" class="nav-link">VibesAI</a></li>
+    <li><a href="designer-plan.html" class="nav-link">Designer</a></li>
+    <li><a href="prism-social-plan.html" class="nav-link">Social</a></li>
+    <li><a href="prism-vault-plan.html" class="nav-link">Vault</a></li>
+    <li><a href="prism-geo-plan.html" class="nav-link">Geo</a></li>
+    <li><a href="working-apps.html" class="nav-link">Live Apps</a></li>
+    <li><a href="planning-docs.html" class="nav-link">Docs Hub</a></li>
+  </ul>
 </nav>
 
 <div class="hero">

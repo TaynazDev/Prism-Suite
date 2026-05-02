@@ -34,6 +34,12 @@
   --vibes-bg: rgba(232,130,154,0.1);
   --designer: #7AAECC;
   --designer-bg: rgba(122,174,204,0.1);
+  --social: #E8825A;
+  --social-bg: rgba(232,130,90,0.1);
+  --vault: #6DC98A;
+  --vault-bg: rgba(109,201,138,0.1);
+  --geo: #5BBFB5;
+  --geo-bg: rgba(91,191,181,0.1);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -67,7 +73,16 @@ body {
   -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   background-clip: text;
 }
-.nav-links { display: flex; gap: 2px; }
+.nav-links {
+  display: flex; gap: 2px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 65vw;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-links::-webkit-scrollbar { display: none; }
 .nav-link {
   padding: 6px 14px; border-radius: 8px;
   font-size: 13px; color: var(--muted);
@@ -398,13 +413,18 @@ footer {
 
 <!-- NAV -->
 <nav class="nav">
-  <a href="index.html" class="nav-brand" style="text-decoration:none;">PRISM SUITE</a>
+  <a href="index.html" class="nav-brand" style="text-decoration:none;display:flex;align-items:center;gap:8px;"><img src="prism logo dark mode.png" alt="Prism" style="height:24px;width:24px;object-fit:contain;border-radius:6px;">PRISM SUITE</a>
   <div class="nav-links">
-    <a href="https://prismtest.base44.app" class="nav-link" target="_blank" rel="noopener noreferrer">Prism Social</a>
-    <a href="https://taynazdev.github.io/VibesAI/" class="nav-link" target="_blank" rel="noopener noreferrer">VibesAI</a>
-    <a href="https://taynazdev.github.io/PrismGeo/" class="nav-link" target="_blank" rel="noopener noreferrer">Prism Geo</a>
+    <a href="prism-apps-plan.html" class="nav-link">Expansion Plan</a>
+    <a href="VibesAI_Plan.html" class="nav-link">VibesAI</a>
+    <a href="designer-plan.html" class="nav-link">Designer</a>
+    <a href="prism-social-plan.html" class="nav-link">Social</a>
+    <a href="prism-vault-plan.html" class="nav-link">Vault</a>
+    <a href="prism-geo-plan.html" class="nav-link">Geo</a>
+    <a href="working-apps.html" class="nav-link">Live Apps</a>
+    <a href="planning-docs.html" class="nav-link">Docs Hub</a>
   </div>
-  <div class="nav-pill">Planning</div>
+  <div class="nav-pill">Planning Docs</div>
 </nav>
 
 <!-- HERO -->
@@ -414,13 +434,13 @@ footer {
   <div class="hero-inner">
     <div class="badge" style="margin-bottom:32px;">
       <span class="bdot" style="background:var(--grad)"></span>
-      Six apps · One ecosystem · All AI-powered
+      Nine products · One ecosystem · All AI-powered
     </div>
     <h1 style="font-family:'Syne',sans-serif;font-size:clamp(52px,8vw,110px);font-weight:800;line-height:0.95;letter-spacing:-.03em;margin-bottom:28px;">
       <span class="grad-text">Prism</span><br>Suite.
     </h1>
     <p class="hero-sub" style="max-width:440px;font-size:16px;margin-bottom:40px;">
-      Drop. Grind. Roast. Mood. VibesAI. Designer.<br>Built for Gen Z. Built to connect.
+      Drop. Grind. Roast. Mood. VibesAI. Designer. Social. Vault. Geo.<br>Built for Gen Z. Built to connect.
     </p>
     <div class="hero-apps">
       <a href="#app-drop" class="hero-app-pill" style="color:var(--drop)">
@@ -441,6 +461,15 @@ footer {
       <a href="#app-designer" class="hero-app-pill" style="color:var(--designer)">
         <span class="dot" style="background:var(--designer)"></span>Designer
       </a>
+      <a href="#app-social" class="hero-app-pill" style="color:var(--social)">
+        <span class="dot" style="background:var(--social)"></span>Social
+      </a>
+      <a href="#app-vault" class="hero-app-pill" style="color:var(--vault)">
+        <span class="dot" style="background:var(--vault)"></span>Vault
+      </a>
+      <a href="#app-geo" class="hero-app-pill" style="color:var(--geo)">
+        <span class="dot" style="background:var(--geo)"></span>Geo
+      </a>
     </div>
   </div>
   <div class="hero-peek">
@@ -457,20 +486,26 @@ footer {
     <span class="ticker-item"><span class="ticker-sep">✦</span> Prism Roast <span class="ticker-sep">—</span> Brutal honest feedback</span>
     <span class="ticker-item"><span class="ticker-sep">✦</span> Prism Mood <span class="ticker-sep">—</span> Emotional intelligence</span>
     <span class="ticker-item"><span class="ticker-sep">✦</span> Powered by Claude Sonnet 4.6</span>
-    <span class="ticker-item"><span class="ticker-sep">✦</span> One ecosystem · Four apps</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> One ecosystem · Nine products</span>
     <span class="ticker-item"><span class="ticker-sep">✦</span> VibesAI <span class="ticker-sep">—</span> Vibe-coding platform</span>
-    <span class="ticker-item"><span class="ticker-sep">✦</span> Designer by Prism <span class="ticker-sep">—</span> AI design system</span>
-    <span class="ticker-item"><span class="ticker-sep">✦</span> Prism ID · Prism Pass · Prism Social</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> Designer by Prism <span class="ticker-sep">—</span> AI self-improvement</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> Prism Social <span class="ticker-sep">—</span> Creator feed layer</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> Prism Vault <span class="ticker-sep">—</span> Smart budgeting</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> Prism Geo <span class="ticker-sep">—</span> Interactive world map</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> Prism ID · Prism Pass</span>
     <!-- Duplicate for seamless loop -->
     <span class="ticker-item"><span class="ticker-sep">✦</span> Prism Drop <span class="ticker-sep">—</span> Time capsules</span>
     <span class="ticker-item"><span class="ticker-sep">✦</span> Prism Grind <span class="ticker-sep">—</span> AI goal OS</span>
     <span class="ticker-item"><span class="ticker-sep">✦</span> Prism Roast <span class="ticker-sep">—</span> Brutal honest feedback</span>
     <span class="ticker-item"><span class="ticker-sep">✦</span> Prism Mood <span class="ticker-sep">—</span> Emotional intelligence</span>
     <span class="ticker-item"><span class="ticker-sep">✦</span> Powered by Claude Sonnet 4.6</span>
-    <span class="ticker-item"><span class="ticker-sep">✦</span> One ecosystem · Four apps</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> One ecosystem · Nine products</span>
     <span class="ticker-item"><span class="ticker-sep">✦</span> VibesAI <span class="ticker-sep">—</span> Vibe-coding platform</span>
-    <span class="ticker-item"><span class="ticker-sep">✦</span> Designer by Prism <span class="ticker-sep">—</span> AI design system</span>
-    <span class="ticker-item"><span class="ticker-sep">✦</span> Prism ID · Prism Pass · Prism Social</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> Designer by Prism <span class="ticker-sep">—</span> AI self-improvement</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> Prism Social <span class="ticker-sep">—</span> Creator feed layer</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> Prism Vault <span class="ticker-sep">—</span> Smart budgeting</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> Prism Geo <span class="ticker-sep">—</span> Interactive world map</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> Prism ID · Prism Pass</span>
   </div>
 </div>
 
@@ -480,8 +515,8 @@ footer {
   <!-- APPS -->
   <section class="sec" id="apps">
     <div class="sl">The apps</div>
-    <h2>Four apps. Built together.</h2>
-    <p class="sec-sub">Each app solves something real. Together, they know you better than any single app ever could.</p>
+    <h2>Nine products. Built together.</h2>
+    <p class="sec-sub">Core apps, creator tools, and utility products that compound into one connected Prism ecosystem.</p>
     <div class="app-grid">
 
       <!-- DROP -->
@@ -589,11 +624,65 @@ footer {
           </svg>
         </div>
         <div class="app-name" style="color:var(--designer)">Designer by Prism</div>
-        <div class="app-tag">Design system · AI UI</div>
-        <p class="app-desc">The design foundation for the entire Prism suite. Visual identity, component library, and AI-assisted UI generation — so every Prism app looks and feels like one product.</p>
+        <div class="app-tag">AI self-improvement · Glow-up</div>
+        <p class="app-desc">Tell AI how you want to be understood. Get a full audit of your style, vibe, and social presence with a concrete glow-up roadmap. Honest, specific, no fluff.</p>
         <div class="app-footer">
           <a href="designer-plan.html" class="app-link">Read the plan →</a>
           <span class="app-status">Planning</span>
+        </div>
+      </div>
+
+      <!-- SOCIAL -->
+      <div class="app-card" id="app-social">
+        <div class="app-card-top" style="background:var(--social)"></div>
+        <div class="app-icon" style="background:var(--social-bg)">
+          <svg width="24" height="24" viewBox="0 0 22 22" fill="none">
+            <circle cx="11" cy="7" r="3" stroke="#E8825A" stroke-width="1.4" fill="none"/>
+            <path d="M5 17c0-2.9 2.7-4.8 6-4.8s6 1.9 6 4.8" stroke="#E8825A" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="app-name" style="color:var(--social)">Prism Social</div>
+        <div class="app-tag">Creator feed · Community</div>
+        <p class="app-desc">For You and Following feeds with likes, comments, saves, and shares. The distribution layer that helps every Prism app reach people organically.</p>
+        <div class="app-footer">
+          <a href="prism-social-plan.html" class="app-link">Read the plan →</a>
+          <span class="app-status">Live prototype</span>
+        </div>
+      </div>
+
+      <!-- VAULT -->
+      <div class="app-card" id="app-vault">
+        <div class="app-card-top" style="background:var(--vault)"></div>
+        <div class="app-icon" style="background:var(--vault-bg)">
+          <svg width="24" height="24" viewBox="0 0 22 22" fill="none">
+            <rect x="4" y="7" width="14" height="11" rx="2" stroke="#6DC98A" stroke-width="1.4" fill="none"/>
+            <path d="M8 7V5.5a3 3 0 016 0V7" stroke="#6DC98A" stroke-width="1.4" fill="none"/>
+          </svg>
+        </div>
+        <div class="app-name" style="color:var(--vault)">Prism Vault</div>
+        <div class="app-tag">Budgeting · Finance</div>
+        <p class="app-desc">Track spending, set budgets, split bills, and export reports. A modern personal finance app with social-friendly milestones and streak mechanics.</p>
+        <div class="app-footer">
+          <a href="prism-vault-plan.html" class="app-link">Read the plan →</a>
+          <span class="app-status">Live</span>
+        </div>
+      </div>
+
+      <!-- GEO -->
+      <div class="app-card" id="app-geo">
+        <div class="app-card-top" style="background:var(--geo)"></div>
+        <div class="app-icon" style="background:var(--geo-bg)">
+          <svg width="24" height="24" viewBox="0 0 22 22" fill="none">
+            <circle cx="11" cy="11" r="7" stroke="#5BBFB5" stroke-width="1.4" fill="none"/>
+            <path d="M11 4C11 4 7 8.5 7 11.5a4 4 0 008 0C15 8.5 11 4 11 4Z" stroke="#5BBFB5" stroke-width="1.3" fill="none"/>
+          </svg>
+        </div>
+        <div class="app-name" style="color:var(--geo)">Prism Geo</div>
+        <div class="app-tag">Interactive map · Weather</div>
+        <p class="app-desc">Explore a live world map with city search, local time, and real-time weather. Infinite scrolling map experience with satellite mode support.</p>
+        <div class="app-footer">
+          <a href="prism-geo-plan.html" class="app-link">Read the plan →</a>
+          <span class="app-status">Live</span>
         </div>
       </div>
 
@@ -604,7 +693,7 @@ footer {
   <section class="sec">
     <div class="sl">Why Prism</div>
     <h2>Built different.</h2>
-    <p class="sec-sub">Not four separate apps you happen to have on your phone. One suite that learns who you are.</p>
+    <p class="sec-sub">Not disconnected products you happen to use. One suite that learns who you are across planning, creation, growth, and daily life.</p>
     <div class="feature-grid">
       <div class="feature-card">
         <div class="feature-icon">
@@ -674,28 +763,35 @@ footer {
   <section class="sec" id="ecosystem">
     <div class="sl">The ecosystem</div>
     <h2>How it all connects.</h2>
-    <p class="sec-sub">Every app makes every other app better. This is what sets Prism apart from anything else.</p>
+    <p class="sec-sub">Each product contributes data, momentum, or distribution to the rest. This is the compounding loop that makes Prism feel like one intelligent system.</p>
     <div class="eco-wrap">
       <div class="eco-grid">
-        <!-- Left: Drop + Grind -->
+        <!-- Left: Core loop -->
         <div class="eco-apps">
           <div class="eco-app">
             <span class="eco-dot" style="background:var(--drop)"></span>
             <div>
               <div class="eco-name" style="color:var(--drop)">Prism Drop</div>
-              <div class="eco-role">Milestone hits → lock a memory</div>
+              <div class="eco-role">Milestones become locked memory capsules</div>
             </div>
           </div>
           <div class="eco-app">
             <span class="eco-dot" style="background:var(--grind)"></span>
             <div>
               <div class="eco-name" style="color:var(--grind)">Prism Grind</div>
-              <div class="eco-role">Mood adjusts daily mission difficulty</div>
+              <div class="eco-role">Transforms goals into daily execution</div>
+            </div>
+          </div>
+          <div class="eco-app">
+            <span class="eco-dot" style="background:var(--mood)"></span>
+            <div>
+              <div class="eco-name" style="color:var(--mood)">Prism Mood</div>
+              <div class="eco-role">Emotional signal layer for all apps</div>
             </div>
           </div>
         </div>
 
-        <!-- Center: Mood hub -->
+        <!-- Center: Intelligence and identity -->
         <div class="eco-center">
           <div class="eco-hub">
             <svg width="30" height="30" viewBox="0 0 22 22" fill="none">
@@ -705,31 +801,38 @@ footer {
               <path d="M8.5 13.5C8.5 13.5 9.5 15 11 15s2.5-1.5 2.5-1.5" stroke="#C07BC4" stroke-width="1.2" stroke-linecap="round"/>
             </svg>
           </div>
-          <div class="eco-hub-label" style="color:var(--mood)">Mood API</div>
-          <div style="font-size:12px;color:var(--faint);text-align:center;max-width:120px;line-height:1.4;">Invisible intelligence layer</div>
+          <div class="eco-hub-label" style="color:var(--mood)">Prism Intelligence Layer</div>
+          <div style="font-size:12px;color:var(--faint);text-align:center;max-width:150px;line-height:1.4;">Mood signals + Prism ID context route the right action at the right time</div>
         </div>
 
-        <!-- Right: Roast + VibesAI -->
+        <!-- Right: Build and distribution -->
         <div class="eco-apps">
           <div class="eco-app">
             <span class="eco-dot" style="background:var(--roast)"></span>
             <div>
               <div class="eco-name" style="color:var(--roast)">Prism Roast</div>
-              <div class="eco-role">Low mood → gentle tone auto-set</div>
+              <div class="eco-role">Generates specific feedback to improve outputs</div>
             </div>
           </div>
           <div class="eco-app">
             <span class="eco-dot" style="background:var(--vibes)"></span>
             <div>
               <div class="eco-name" style="color:var(--vibes)">VibesAI</div>
-              <div class="eco-role">Roast → one tap fix in VibesAI</div>
+              <div class="eco-role">Turns feedback into shipped builds quickly</div>
             </div>
           </div>
           <div class="eco-app">
             <span class="eco-dot" style="background:var(--designer)"></span>
             <div>
               <div class="eco-name" style="color:var(--designer)">Designer</div>
-              <div class="eco-role">Visual foundation for all apps</div>
+              <div class="eco-role">Glow-up and identity progress engine</div>
+            </div>
+          </div>
+          <div class="eco-app">
+            <span class="eco-dot" style="background:var(--social)"></span>
+            <div>
+              <div class="eco-name" style="color:var(--social)">Prism Social</div>
+              <div class="eco-role">Distribution layer for all shareable moments</div>
             </div>
           </div>
         </div>
@@ -741,6 +844,10 @@ footer {
         <div class="eco-line"><span class="eco-line-dot" style="background:var(--grind)"></span><span><strong style="color:var(--grind)">Grind → Drop:</strong> "You hit phase 1 — lock this moment?"</span></div>
         <div class="eco-line"><span class="eco-line-dot" style="background:var(--mood)"></span><span><strong style="color:var(--mood)">Mood → Drop:</strong> Score 4–5 triggers a "today feels special — capture it" prompt.</span></div>
         <div class="eco-line"><span class="eco-line-dot" style="background:var(--roast)"></span><span><strong style="color:var(--roast)">Roast → VibesAI:</strong> One tap sends roast feedback as the first prompt. Fix in seconds.</span></div>
+        <div class="eco-line"><span class="eco-line-dot" style="background:var(--social)"></span><span><strong style="color:var(--social)">Roast/Drop/Grind/Designer → Social:</strong> Cards and milestones become distribution content.</span></div>
+        <div class="eco-line"><span class="eco-line-dot" style="background:var(--vault)"></span><span><strong style="color:var(--vault)">Vault → Grind:</strong> Savings and spending goals become active missions.</span></div>
+        <div class="eco-line"><span class="eco-line-dot" style="background:var(--geo)"></span><span><strong style="color:var(--geo)">Geo → Drop:</strong> Place-based moments can be saved as location-tagged capsules.</span></div>
+        <div class="eco-line"><span class="eco-line-dot" style="background:var(--designer)"></span><span><strong style="color:var(--designer)">Designer → Social:</strong> Glow-up progress becomes share-ready score cards.</span></div>
       </div>
     </div>
   </section>
@@ -852,7 +959,47 @@ footer {
         </div>
         <div class="doc-body">
           <h3>Designer Plan</h3>
-          <p>Design system · Visual identity · Component library</p>
+          <p>AI self-improvement · Glow-up · Style audit</p>
+        </div>
+        <span class="doc-arrow">→</span>
+      </a>
+      <a href="prism-vault-plan.html" class="doc-card">
+        <div class="doc-icon" style="background:rgba(109,201,138,0.1);border:.5px solid rgba(109,201,138,0.2)">
+          <svg width="20" height="20" viewBox="0 0 22 22" fill="none">
+            <rect x="4" y="7" width="14" height="11" rx="2" stroke="#6DC98A" stroke-width="1.2" fill="none"/>
+            <path d="M8 7V5.5a3 3 0 016 0V7" stroke="#6DC98A" stroke-width="1.2" fill="none"/>
+            <circle cx="11" cy="12.5" r="1.5" fill="#6DC98A" opacity=".7"/>
+          </svg>
+        </div>
+        <div class="doc-body">
+          <h3>Prism Vault Plan</h3>
+          <p>Budgeting · Bill splitting · Spending analytics</p>
+        </div>
+        <span class="doc-arrow">→</span>
+      </a>
+      <a href="prism-geo-plan.html" class="doc-card">
+        <div class="doc-icon" style="background:rgba(91,191,181,0.1);border:.5px solid rgba(91,191,181,0.2)">
+          <svg width="20" height="20" viewBox="0 0 22 22" fill="none">
+            <circle cx="11" cy="11" r="7" stroke="#5BBFB5" stroke-width="1.2" fill="none"/>
+            <path d="M11 4C11 4 7 8.5 7 11.5a4 4 0 008 0C15 8.5 11 4 11 4Z" stroke="#5BBFB5" stroke-width="1.2" fill="none"/>
+          </svg>
+        </div>
+        <div class="doc-body">
+          <h3>Prism Geo Plan</h3>
+          <p>Interactive world map · Weather · City search</p>
+        </div>
+        <span class="doc-arrow">→</span>
+      </a>
+      <a href="prism-social-plan.html" class="doc-card">
+        <div class="doc-icon" style="background:rgba(232,130,90,0.1);border:.5px solid rgba(232,130,90,0.2)">
+          <svg width="20" height="20" viewBox="0 0 22 22" fill="none">
+            <circle cx="11" cy="7" r="3" stroke="#E8825A" stroke-width="1.2" fill="none"/>
+            <path d="M5 17c0-2.9 2.7-4.8 6-4.8s6 1.9 6 4.8" stroke="#E8825A" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="doc-body">
+          <h3>Prism Social Plan</h3>
+          <p>For You feed · Create · Discover · Messages</p>
         </div>
         <span class="doc-arrow">→</span>
       </a>
@@ -864,7 +1011,7 @@ footer {
         </div>
         <div class="doc-body">
           <h3>More docs coming</h3>
-          <p>Prism Social, Prism ID, Prism Pass plans</p>
+          <p>Prism ID and Prism Pass plans</p>
         </div>
         <span class="doc-arrow" style="opacity:.4">→</span>
       </div>

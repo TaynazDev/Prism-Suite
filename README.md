@@ -16,6 +16,7 @@ A planning and showcase hub for the Prism Suite — a connected ecosystem of AI-
 | **Prism Grind** | AI goal OS · Productivity | Tell it your dream — it builds the roadmap. Daily missions, weekly AI coaching, social accountability. |
 | **Prism Roast** | AI feedback · Viral utility | Upload your work — portfolio, code, essay, bio. Get a specific, honest critique with a concrete fix checklist. |
 | **Prism Mood** | Emotional intelligence · Wellness | 10-second daily check-in. AI learns your patterns and personalises every other Prism app around how you feel. |
+| **Prism Vault** | Budgeting · Finance | Beautiful budget tracker with glassmorphism UI. Track transactions, set spending limits, split bills with friends, and visualise spending patterns. Live now. |
 | **VibesAI** | Vibe-coding · AI builder | Describe what you want to build in plain language — VibesAI writes the code, shows a live preview, and deploys in one tap. |
 | **Designer by Prism** | AI self-improvement · Glow-up | Tell AI how you want to be understood. Get a full audit of your style, vibe, and social presence — with a concrete glow-up roadmap. Honest, specific, no fluff. |
 
@@ -51,6 +52,8 @@ The more you use Prism, the smarter it gets. Mood feeds Grind. Grind creates Dro
 ## Planning Docs
 
 - [Prism Apps Plan](https://taynazdev.github.io/Prism-Suite/prism-apps-plan.html) — Drop · Grind · Roast · Mood specs
+- [Prism Vault Plan](https://taynazdev.github.io/Prism-Suite/prism-vault-plan.html) — Budgeting · Bill splitting · Spending analytics
+- [Prism Social Plan](https://taynazdev.github.io/Prism-Suite/prism-social-plan.html) — For You feed · Create · Discover · Messages
 - [VibesAI Plan](https://taynazdev.github.io/Prism-Suite/VibesAI_Plan.html) — Vibe-coding AI builder · iOS · Web · Desktop
 - [Designer Plan](https://taynazdev.github.io/Prism-Suite/designer-plan.html) — AI self-improvement · Glow-up roadmap · Style & vibe audit
 
